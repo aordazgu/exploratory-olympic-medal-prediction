@@ -1,39 +1,74 @@
-# DATA 301 Final Project: Predicting Olympic Medal Winners
+# Predicting Olympic Medal Outcomes
 
-**Team:** Arturo Ordaz-Gutiérrez, Lucas Summers, Jesus Avalos
+**Python · pandas · scikit-learn · Classification · Model validation**
 
-## Overview
+Can athlete characteristics predict a medal as well as the sport, year, season and delegation? And how much of that predictive power holds up in later Games?
 
-This project uses machine learning to predict whether an Olympic athlete will win a medal based on various features. We use the [120 Years of Olympic History](https://www.kaggle.com/datasets/heesoo37/120-years-of-olympic-history-athletes-and-results) dataset from Kaggle, which contains athlete event data from 1896 to 2016.
+## Key findings
 
-## Research Questions
+Competition context outperformed athlete traits across all three evaluations. Its **F1 fell from 0.453 on a random split to 0.356 on later Games**. Separating athletes across training and test sets barely changed the context model's score.
 
-1. **Primary:** Can we predict whether an athlete will medal using athlete characteristics and contextual factors? How do sport-specific models compare to a global model?
-2. **Secondary:** Which feature set is more predictive of medal outcomes, athlete characteristics (Age, Height, Weight, Sex) or external factors (Country, Season, Sport, Year)?
+![Medal F1 for athlete traits and competition context across three holdouts](images/results.svg)
 
-## Methods
+## Data and methods
 
-- **Models:** Logistic Regression and Decision Tree classifiers, tuned via GridSearchCV with 5-fold stratified cross-validation
-- **Evaluation metric:** F1 score (to handle class imbalance between medalists and non-medalists)
-- **Feature engineering:** Athletics events were categorized into sub-disciplines (Sprints, Distance, Jumps, Throws, etc.)
+[120 Years of Olympic History](https://www.kaggle.com/datasets/heesoo37/120-years-of-olympic-history-athletes-and-results) covers 271,116 athlete-event records from 1896 through 2016. Each row represents one athlete in one event. A medal of any color counts as a positive. Team results can appear across multiple rows.
 
-## Key Findings
+The [validation script](scripts/validate.py) compares two class-balanced decision trees using identical settings. One uses age, height, weight and sex. The other uses National Olympic Committee (NOC), season, sport and year. Each model learns missing-value replacements and categorical encodings from its training data. Predicting a medal for every entry supplies a simple positive-class F1 baseline.
 
-- External factors (country, sport, season, year) are stronger predictors of medal outcomes than athlete physical characteristics alone.
-- Decision Trees outperformed Logistic Regression across both feature sets.
-- Sport-specific models improved performance for several sports (e.g., Rowing, Fencing) compared to the global model.
+- **Random** holds out a stratified 20% of rows.
+- **New athletes** holds out 20% of athlete IDs with no overlap.
+- **Later Games** trains through 2010 and tests on 2012, 2014 and 2016.
 
-## Project Structure
+## Results
 
-| File | Description |
-|------|-------------|
-| `DATA_301_Project_Models_Updated.ipynb` | Primary analysis, data cleaning, model training, sport-specific vs. global model comparison |
-| `DATA_301_Project_SecondaryQuestion.ipynb` | Secondary analysis, athlete features vs. external factors comparison |
-| `DATA 301 Final Project Poster.pdf` | Project poster summarizing findings |
-| `DATA 301 Olympics Data Context.pdf` | Dataset context and background information |
+| Test split | Rows | Always medal F1 | Athlete F1 | Context F1 |
+|---|---:|---:|---:|---:|
+| Random | 54,224 | 0.256 | 0.279 | 0.453 |
+| New athletes | 54,135 | 0.257 | 0.255 | 0.454 |
+| Later Games | 31,499 | 0.253 | 0.250 | 0.356 |
 
-## Requirements
+Only 4,561 of the 31,499 later entries won medals (14.5%). The context tree identified 2,055 of them, with 29.4% precision and 45.1% recall.
 
-- Python 3.x
-- pandas, numpy, scikit-learn, plotnine
-- kagglehub (for dataset download)
+| Later Games | Predicted medal | Predicted no medal |
+|---|---:|---:|
+| Medal | 2,055 | 2,506 |
+| No medal | 4,932 | 22,006 |
+
+[Full metrics](results/validation.csv) · [Context feature importance](results/importance.csv)
+
+The largest shares of the chronological tree's impurity reduction came from NOC (44.7%) and sport (32.7%). Features with many categories have more opportunities to split the tree. These shares do not measure causal effects.
+
+### Original exploratory analysis
+
+The [original notebook outputs](https://github.com/aordazgu/exploratory-olympic-medal-prediction/tree/9afa890383adf365587e75ab8658291bc2ab9f8a) use five-fold tuning, a random holdout and more detailed athletics categories. Their results differ from the fixed-settings comparison above.
+
+| Model | Athlete F1 | Context F1 |
+|---|---:|---:|
+| Logistic regression | 0.266 | 0.389 |
+| Decision tree | 0.284 | 0.448 |
+
+The sport-specific models improved F1 for rowing (0.516 to 0.616) and fencing (0.425 to 0.550). These examples come from the historical split.
+
+## Interpretation and limitations
+
+For forecasting, the later-Games split is the most relevant test here. The athlete-only tree fell slightly below the simple baseline on that split. Rankings, recent event performance and injuries could help distinguish athletes competing in the same sport. The tree settings draw on earlier exploratory work with this dataset, so an entirely new Games would provide a stronger independent test.
+
+## Reproduce the analysis
+
+The [data archives](data/) are included. Run from the project root using Python 3.13.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python scripts/validate.py
+```
+
+The script checks split integrity and confusion totals, then writes both CSVs in [results](results/). For the longer exploratory grid searches, start `jupyter lab` and open [01 · Medal prediction](notebooks/01_medal_prediction.ipynb) or [02 · Feature comparison](notebooks/02_feature_comparison.ipynb). Both notebooks read the local ZIP independently.
+
+## Project background
+
+Cal Poly SLO · DATA 301 · Arturo Ordaz-Gutiérrez, Lucas Summers and Jesus Avalos.
+
+[Project poster](reports/project_poster.pdf) · [Data context](reports/data_context.pdf)

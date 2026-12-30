@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 362" width="820" height="362" font-family="Arial, sans-serif" fill="#16324b">
+<rect width="820" height="362" rx="12" fill="#f4f7fa"/>
+<text x="24" y="36" font-size="23" font-weight="bold">How well do the models generalize?</text>
+<text x="24" y="63" font-size="15" fill="#47617b">Medal F1   /   Athlete traits in blue, competition context in green   /   Scale from 0 to 0.50</text>
+<text x="24" y="104" font-size="16">Random · traits</text>
+<rect x="227" y="88" width="450" height="20" rx="4" fill="#dfe7ee"/>
+<rect x="227" y="88" width="250.89" height="20" rx="4" fill="#627f9a"/>
+<text x="796" y="104" font-size="16" text-anchor="end" font-weight="bold">0.279</text>
+<text x="24" y="146" font-size="16">Random · context</text>
+<rect x="227" y="130" width="450" height="20" rx="4" fill="#dfe7ee"/>
+<rect x="227" y="130" width="407.84" height="20" rx="4" fill="#00796d"/>
+<text x="796" y="146" font-size="16" text-anchor="end" font-weight="bold">0.453</text>
+<text x="24" y="188" font-size="16">New athletes · traits</text>
+<rect x="227" y="172" width="450" height="20" rx="4" fill="#dfe7ee"/>
+<rect x="227" y="172" width="229.31" height="20" rx="4" fill="#627f9a"/>
+<text x="796" y="188" font-size="16" text-anchor="end" font-weight="bold">0.255</text>
+<text x="24" y="230" font-size="16">New athletes · context</text>
+<rect x="227" y="214" width="450" height="20" rx="4" fill="#dfe7ee"/>
+<rect x="227" y="214" width="408.68" height="20" rx="4" fill="#00796d"/>
+<text x="796" y="230" font-size="16" text-anchor="end" font-weight="bold">0.454</text>
+<text x="24" y="272" font-size="16">Later Games · traits</text>
+<rect x="227" y="256" width="450" height="20" rx="4" fill="#dfe7ee"/>
+<rect x="227" y="256" width="225.37" height="20" rx="4" fill="#627f9a"/>
+<text x="796" y="272" font-size="16" text-anchor="end" font-weight="bold">0.250</text>
+<text x="24" y="314" font-size="16">Later Games · context</text>
+<rect x="227" y="298" width="450" height="20" rx="4" fill="#dfe7ee"/>
+<rect x="227" y="298" width="320.32" height="20" rx="4" fill="#00796d"/>
+<text x="796" y="314" font-size="16" text-anchor="end" font-weight="bold">0.356</text>
+</svg>
