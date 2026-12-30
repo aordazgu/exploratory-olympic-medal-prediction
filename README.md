@@ -8,7 +8,7 @@ Can athlete characteristics predict a medal as well as the sport, year, season a
 
 Competition context outperformed athlete traits across all three evaluations. Its **F1 fell from 0.453 on a random split to 0.356 on later Games**. Separating athletes across training and test sets barely changed the context model's score.
 
-![Medal F1 for athlete traits and competition context across three holdouts](images/results.svg)
+![Context beats athlete traits in all three splits. Its F1 falls from 0.453 on a random split to 0.356 on later Games.](images/results.svg)
 
 ## Data and methods
 
@@ -22,11 +22,7 @@ The [validation script](scripts/validate.py) compares two class-balanced decisio
 
 ## Results
 
-| Test split | Rows | Always medal F1 | Athlete F1 | Context F1 |
-|---|---:|---:|---:|---:|
-| Random | 54,224 | 0.256 | 0.279 | 0.453 |
-| New athletes | 54,135 | 0.257 | 0.255 | 0.454 |
-| Later Games | 31,499 | 0.253 | 0.250 | 0.356 |
+The random test set contained 54,224 entries and the new-athlete test set contained 54,135. Predicting a medal for everyone scored 0.256 and 0.257 F1 on those splits. On the later Games, that baseline scored 0.253, slightly above the athlete-only model's 0.250.
 
 Only 4,561 of the 31,499 later entries won medals (14.5%). The context tree identified 2,055 of them, with 29.4% precision and 45.1% recall.
 
@@ -66,6 +62,8 @@ python scripts/validate.py
 ```
 
 The script checks split integrity and confusion totals, then writes both CSVs in [results](results/). For the longer exploratory grid searches, start `jupyter lab` and open [01 · Medal prediction](notebooks/01_medal_prediction.ipynb) or [02 · Feature comparison](notebooks/02_feature_comparison.ipynb). Both notebooks read the local ZIP independently.
+
+To redraw the paired dot plot with Matplotlib, install the dependencies in `requirements.txt` and run [`python scripts/plot_results.py`](scripts/plot_results.py). The script reads the saved scores in `results/validation.csv`.
 
 ## Project background
 

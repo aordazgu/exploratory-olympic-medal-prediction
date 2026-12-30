@@ -4,3 +4,5 @@ scikit-learn==1.9.1
 scipy==1.18.1
 plotnine==0.15.8
 jupyterlab>=4,<5
+
+matplotlib==3.11.2
